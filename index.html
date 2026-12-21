@@ -27,10 +27,10 @@
 <div class="visual"><canvas id="lakehouse" aria-label="Illustration of three lakehouse data layers supporting financial reporting"></canvas></div></div>
 <div class="wrap facts"><div><b>2 weeks</b>Starter target once prerequisites are met</div><div><b>Fixed price</b>Agreed before implementation</div><div><b>You own it all</b>You keep the tables, code and dashboards</div></div>
 </section>
-<section class="wrap section" id="demo"><small>Vantara · Sample financial data</small><h2>What would you ask at month-end?</h2>
+<section class="wrap section" id="demo"><small>Demo Co. · Sample financial data</small><h2>What would you ask at month-end?</h2>
 <div id="tabs" aria-label="Choose a report"><button aria-pressed="true">P&amp;L vs budget</button><button aria-pressed="false">Payables</button><button aria-pressed="false">Receivables</button><button aria-pressed="false">Genie · Plus</button></div>
 <div class="demo"><div aria-live="polite"><h3 id="question">Revenue beat the budget. Did profit?</h3><p id="answer">Revenue came in $5.2M above budget, yet net income fell $4.1M short. The monthly trends show where to start looking for the gap.</p><button class="link" id="expand">Enlarge dashboard ↗</button></div>
-<button id="screen" aria-label="Enlarge demo screenshot"><img id="shot" src="assets/budget.webp" alt="Vantara revenue and net income against budget"></button></div>
+<button id="screen" aria-label="Enlarge demo screenshot"><img id="shot" src="assets/budget.webp" alt="Demo Co. revenue and net income against budget"></button></div>
 
 <p class="demofoot">Explore sample dashboard screenshots or <a href="mailto:hello@lakesmithanalytics.com?subject=Live%20demo%20request">request a live demo ↗</a>.</p>
 <div class="video" id="demo-video" data-youtube-id="" hidden></div></section>
@@ -331,8 +331,8 @@
 const $=id=>document.getElementById(id);
 const reports=[
 ['budget',$('question').textContent,$('answer').textContent,$('shot').alt],
-['payables','How much do we owe suppliers?','Of $13.5M in open payables, $2.1M is overdue. Check the aging chart for older invoices and the supplier ranking for where annual spending is concentrated.','Vantara payables aging and annual spend by supplier'],
-['receivables','Which accounts need a closer look?','Customers owe $34M, including $7.5M past due. Compare customer classes by aging, then check invoice due dates before deciding whom to call.','Vantara receivables aging and customers by open balance'],
+['payables','How much do we owe suppliers?','Of $13.5M in open payables, $2.1M is overdue. Check the aging chart for older invoices and the supplier ranking for where annual spending is concentrated.','Demo Co. payables aging and annual spend by supplier'],
+['receivables','Which accounts need a closer look?','Customers owe $34M, including $7.5M past due. Compare customer classes by aging, then check invoice due dates before deciding whom to call.','Demo Co. receivables aging and customers by open balance'],
 ['genie','How did monthly revenue compare with budget?','In this example, Genie reports that revenue through November exceeded budget by 2.9%. November itself fell short, as the last pair of bars shows.','Captured Databricks Genie answer comparing monthly revenue with budget']];
 const tabs=document.querySelectorAll('#tabs button');
 tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));const [img,q,a,alt]=reports[i];$('shot').src='assets/'+img+'.webp';$('shot').alt=alt;$('question').textContent=q;$('answer').textContent=a});
